@@ -1,0 +1,4 @@
+flask
+yandex-music
+yt-dlp
+gunicorn
