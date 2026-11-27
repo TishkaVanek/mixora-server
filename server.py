@@ -82,6 +82,7 @@ def toggle_like():
         return jsonify({'ok': True})
     except Exception as e:
         return jsonify({'error': str(e)}), 400
+
 @app.route('/api/playlists')
 def playlists():
     try:
@@ -122,19 +123,22 @@ def search():
                 return jsonify({'tracks': out, 'artists': [], 'playlists': []})
         c = get_client(request.args.get('token', ''))
         res = c.search(q, type_='all')
-        trks = fmt_tracks(res.tracks.results if res and res.tracks else [])
+        if not res or not getattr(res, 'tracks', None):
+            res = c.search(q, type_='track')
+        trks = fmt_tracks(res.tracks.results if res and getattr(res, 'tracks', None) else [])
         arts, pls = [], []
-        if res and res.artists:
+        if res and getattr(res, 'artists', None) and res.artists.results:
             for a in res.artists.results[:6]:
                 cov = ('https://' + a.cover.uri.replace('%%', '300x300')) if getattr(a, 'cover', None) and getattr(a.cover, 'uri', None) else ''
                 arts.append({'id': str(a.id), 'name': a.name, 'thumb': cov})
-        if res and res.playlists:
+        if res and getattr(res, 'playlists', None) and res.playlists.results:
             for p in res.playlists.results[:6]:
                 cov = ('https://' + p.cover.uri.replace('%%', '300x300')) if getattr(p, 'cover', None) and getattr(p.cover, 'uri', None) else ''
                 arts_owner = getattr(p.owner, 'login', '') if getattr(p, 'owner', None) else ''
                 pls.append({'uid': str(p.uid), 'kind': str(p.kind), 'title': p.title, 'owner': arts_owner, 'thumb': cov})
         return jsonify({'tracks': trks, 'artists': arts, 'playlists': pls})
-    except Exception:
+    except Exception as e:
+        print("SEARCH ERROR:", e)
         return jsonify({'tracks': [], 'artists': [], 'playlists': []})
 
 @app.route('/api/lyrics/<tid>')
