@@ -116,13 +116,33 @@
   }
   body.glass .dock{margin:0 14px 12px;border-radius:24px;border:1px solid var(--brd);height:72px}
   body.glass .rail{margin:12px 0 12px 12px;border-radius:22px;border:1px solid var(--brd)}
-  @media(max-width:768px){
-    .app{flex-direction:column-reverse}.rail{width:100%;height:54px;flex-direction:row;justify-content:space-around;border-top:1px solid var(--brd);padding:0 8px}
-    body.glass .rail{margin:0 10px 8px;width:auto}body.glass .dock{margin:0 10px 8px}
-    .pls{display:none}.v{padding:16px 16px 90px}.v.sp.act{grid-template-columns:1fr}.sr{display:none}.hero{height:auto;padding:18px}.hero img{width:84px!important;height:84px!important}
-    .np-top{grid-template-columns:1fr;gap:18px}.np-art-w{width:220px;height:220px;margin:0 auto}
-    .qg{grid-template-columns:1fr;gap:10px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.dock{height:66px;padding:0 12px;grid-template-columns:1fr auto}
-    .dock>div:nth-child(2) .pb,.dock>div:last-child{display:none}.fs-b{grid-template-columns:1fr;gap:20px;padding:0 20px 20px;overflow-y:auto}.fs-r{height:38vh;padding:10vh 4px}.ll{font-size:19px}.ll.act{font-size:23px}
+    @media(max-width:768px){
+    body{height:100dvh;padding-top:env(safe-area-inset-top)}
+    .top{height:44px;padding:0 14px;flex-shrink:0}
+    .app{flex-direction:column-reverse;overflow:hidden}
+    .rail{width:100%;height:calc(58px + env(safe-area-inset-bottom));padding:6px 8px env(safe-area-inset-bottom);flex-direction:row;justify-content:space-around;border-right:none;border-top:1px solid var(--brd);flex-shrink:0}
+    .pls,.rail label[title="Локальные MP3"]{display:none}
+    .nb{width:42px;height:42px}
+    body.glass .rail{margin:0;border-radius:20px 20px 0 0;border-left:none;border-right:none;border-bottom:none}
+    .v{padding:16px 14px 136px}
+    .v.sp{padding:0}.v.sp.act{grid-template-columns:1fr}.sl{padding:16px 14px 136px;border-right:none}.sr{display:none}
+    .hero{height:auto;padding:16px;gap:12px;border-radius:18px}.hero>div{gap:14px!important}.hero img{width:76px!important;height:76px!important;border-radius:14px!important}.hero div[style*="font-size:34px"]{font-size:24px!important}
+    .pbig{width:50px;height:50px;flex-shrink:0}
+    .qg{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.qc{height:auto;flex-direction:column;align-items:flex-start;justify-content:center;padding:12px;gap:6px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}.tc{padding:8px;border-radius:14px}
+    .sbar{padding:5px 8px;gap:6px;margin-bottom:16px}.sbar .chip{padding:6px 12px}
+    #v-lib>div:first-child{gap:14px!important}#v-lib #limg,#v-lib #lico{width:78px!important;height:78px!important;flex-shrink:0}#v-lib #lt{font-size:20px!important}
+    .np-top{grid-template-columns:1fr;gap:16px}.np-art-w{width:min(250px,68vw);height:min(250px,68vw);margin:0 auto}
+    #npt{font-size:22px!important}#viz{height:28px}.np-ctrls{gap:18px;margin-bottom:14px}.np-vol-row{gap:10px;flex-wrap:wrap;justify-content:space-between}
+    .pop{position:fixed;left:14px;right:14px;bottom:140px;width:auto;z-index:40}
+    .thms{grid-template-columns:repeat(3,1fr);gap:8px}.scard{padding:14px;border-radius:16px}
+    .dock{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));height:62px;padding:0 12px;border-radius:18px;border:1px solid var(--brd);grid-template-columns:1fr auto;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+    body.glass .dock{margin:0;height:62px;border-radius:18px}
+    .dock>div:first-child img{width:40px!important;height:40px!important}
+    .dock>div:nth-child(2)>div:first-child{gap:8px!important}
+    .dock #rp,.dock #sh,.dock>div:last-child{display:none!important}
+    .dock .pb{position:absolute;left:12px;right:12px;bottom:2px;max-width:none;gap:0}.dock .pb span{display:none}.dock .trk{height:3px}
+    .fs{padding-top:env(safe-area-inset-top)}.fs-b{grid-template-columns:1fr;gap:14px;padding:0 18px 20px;overflow-y:auto}.fs-b>div:first-child{max-width:260px!important;justify-self:center!important}.fs-r{height:40vh;padding:12vh 4px}.ll{font-size:18px;text-align:center;transform-origin:center}.ll.act{font-size:22px;transform:scale(1.03)}
   }
 </style>
 </head>
